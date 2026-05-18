@@ -1,49 +1,79 @@
 def calculadora():
-    # Funções da calculadora
-    def add_num (a= 0, b= 0):
-        return a+b
+    def add_num(a, b):
+        return f'Resultado: {a + b}'
 
-    def sub_num (a= 0, b= 0):
-        return a-b
+    def sub_num(a, b):
+        return f'Resultado: {a - b}'
 
-    def mult_num (a= 0, b= 0):
-        return a*b
+    def mult_num(a, b):
+        return f'Resultado: {a * b}'
 
-    def div_num (a= 0, b= 1):
-        return a/b
+    def div_num(a, b):
+        if b == 0:
+            return 'Impossível dividir por 0.'
+        else:
+            return f'Resultado: {a / b}'
 
-    def menu_calculadora():
+    def verif_cont():
+        # Verificação para sair ou continuar o programa
         while True:
             try:
-                print('[1] Adição.')
-                print('[2] Subtração.')
-                print('[3] Multiplicação.')
-                print('[4] Divisão.\n')
-                print('[0] Sair.\n')
+                user_input = input('\nDeseja continuar?[S/N]: ')
+                verif = user_input.upper()
 
+            except ValueError:
+                print('Por favor, use apenas S para sim, ou N para não.')
+                continue
+
+            if verif != 'S' and verif != 'N':
+                print('Por favor, use apenas S para sim, ou N para não.')
+                continue
+            elif verif == 'N':
+                print('\nObrigado por utilizar o programa! \nCriado por Luis Cirino.')
+                break
+            else:
+                return calculadora()
+
+    # Verificação dos dois números inseridos
+    while True:
+        try:
+            num_a = float(input('Escolha um número: '))
+            num_b = float(input('Escolha outro número : '))
+        except ValueError:
+            print('Digite apenas valores numéricos de 1 a 4!\n')
+            continue
+
+        print('\n[1] Adição.')
+        print('[2] Subtração.')
+        print('[3] Multiplicação.')
+        print('[4] Divisão.\n')
+        print('[0] Sair.\n')
+
+        # Verificação das escolhas do menu
+        while True:
+            try:
                 sel_option = int(input('Qual opção deseja escolher?: '))
-                assert sel_option >= 0 and sel_option < 5
+                assert 0 <= sel_option < 5
+
+                if sel_option == 0:
+                    break
+                elif sel_option == 1:
+                    print(add_num(num_a, num_b))
+                elif sel_option == 2:
+                    print(sub_num(num_a, num_b))
+                elif sel_option == 3:
+                    print(mult_num(num_a, num_b))
+                elif sel_option == 4:
+                    print(div_num(num_a, num_b))
 
                 break
-
             except ValueError:
                 print('Digite apenas valores numéricos de 1 a 4!\n')
 
             except AssertionError:
                 print('Selecione opções de 1 a 4 apenas!\n')
 
-            if sel_option == 0:
-                break
-            elif sel_option == 1:
-                add_num()
-            elif sel_option == 2:
-                sub_num()
-            elif sel_option == 3:
-                mult_num()
-            elif sel_option == 4:
-                div_num()
-
-
+        return verif_cont()
 
 if __name__ == '__main__':
     calculadora()
