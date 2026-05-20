@@ -34,6 +34,13 @@ def calculadora():
             else:
                 return calculadora()
 
+    def menu():
+        print('\n[1] Adição.')
+        print('[2] Subtração.')
+        print('[3] Multiplicação.')
+        print('[4] Divisão.\n')
+        print('[0] Sair.\n')
+
     # Verificação dos dois números inseridos
     while True:
         try:
@@ -43,12 +50,7 @@ def calculadora():
             print('Digite apenas valores numéricos de 1 a 4!\n')
             continue
 
-        print('\n[1] Adição.')
-        print('[2] Subtração.')
-        print('[3] Multiplicação.')
-        print('[4] Divisão.\n')
-        print('[0] Sair.\n')
-
+        menu()
         # Verificação das escolhas do menu
         while True:
             try:
